@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci ! | Padz</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/v2.css">
+</head>
+<body>
+<header class="nav"><a class="logo" href="/">PADZ</a></header>
+<main class="thanks">
+  <p class="hud">// COMMANDE <span id="ref"></span></p>
+  <h1 id="t-title">Merci, c'est dans la boîte.</h1>
+  <p id="t-text" class="lead">Ton paiement Bancontact est en cours de confirmation par Mollie. Tu reçois un e-mail dès qu'il est validé. On monte ta Padz et on l'expédie sous 48&nbsp;h ouvrées.</p>
+  <ul class="notes-list">
+    <li><b>Montage à la main</b>, testée avant de partir.</li>
+    <li><b>Livraison offerte</b>, en Belgique ou en point relais en France.</li>
+    <li><b>Une question ?</b> Réponds simplement à l'e-mail de confirmation.</li>
+  </ul>
+  <a class="btn btn-lime" href="/">Retour au site</a>
+</main>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const ref = (q.get('ref') || '').replace(/[^A-Z0-9-]/gi, '').slice(0, 30);
+  document.getElementById('ref').textContent = ref;
+  if (q.get('m') === 'virement') {
+    document.getElementById('t-title').textContent = 'Merci ! Plus que le virement.';
+    document.getElementById('t-text').textContent = 'Mollie t’a donné le compte et la communication à utiliser (et te les envoie par e-mail). Dès que le virement arrive, on monte ta Padz et on l’expédie sous 48 h ouvrées.';
+  }
+}
+</script>
+<style>.thanks{max-width:760px;margin:0 auto;padding:clamp(60px,10vw,120px) var(--pad)}.thanks h1{font:400 clamp(2.8rem,8vw,5.5rem)/.92 var(--disp);text-transform:uppercase;margin-bottom:18px}.thanks .notes-list{margin:34px 0}</style>
+</body>
+</html>

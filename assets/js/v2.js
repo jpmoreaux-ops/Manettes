@@ -4,8 +4,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var PRICES = { '2': 159.99, '4': 169.99 };
   var NAMES = { '2': '2 palettes', '4': '4 palettes' };
-  // À RÉGLER : lien de paiement Mollie quand il existe (sinon message d'attente)
-  var CHECKOUT_URL = '';
   var eur = function (n) { return n.toFixed(2).replace('.', ',') + '\u00a0€'; };
 
   /* ---------- Configurateur ---------- */
@@ -24,11 +22,43 @@
     document.dispatchEvent(new CustomEvent('padz:config', { detail: s }));
   }
   form.addEventListener('change', sync);
+  var dlg = $('#checkout'), coForm = $('#co-form'), coMsg = $('#co-msg');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var s = state();
-    if (CHECKOUT_URL) { location.href = CHECKOUT_URL + '?model=' + s.model + '&color=' + s.color; return; }
-    $('#buy-msg').textContent = 'Bien choisi : Padz ' + NAMES[s.model] + ', ' + (s.color === 'noir' ? 'full noir' : 'blanc et noir') + '. Le paiement (Bancontact ou virement, via Mollie) arrive très vite.';
+    $('#co-item').textContent = 'Padz ' + NAMES[s.model] + ', ' + (s.color === 'noir' ? 'full noir' : 'blanc et noir');
+    $('#co-price').textContent = eur(PRICES[s.model]);
+    $('#co-pay-amt').textContent = eur(PRICES[s.model]);
+    coMsg.textContent = '';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    setTimeout(function () { $('#co-name').focus(); }, 50);
+  });
+  $('#co-close').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
+  var LABELS = { name: 'ton nom', email: 'ton e-mail', street: 'ta rue', postal: 'ton code postal', city: 'ta ville', country: 'ton pays', terms: 'l\u2019acceptation des conditions' };
+  coForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = state(), v = function (id) { return $('#co-' + id).value.trim(); };
+    var payload = {
+      model: s.model, color: s.color, method: $('input[name="method"]:checked', coForm).value, terms: $('#co-terms').checked,
+      customer: { name: v('name'), email: v('email'), phone: v('phone'), street: v('street'), postal: v('postal'), city: v('city'), country: $('#co-country').value }
+    };
+    coForm.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    var btn = $('#co-pay'); btn.disabled = true; coMsg.classList.remove('err'); coMsg.textContent = 'On prépare ton paiement…';
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok && x.d.checkoutUrl) { coMsg.textContent = 'Redirection vers Mollie…'; location.href = x.d.checkoutUrl; return; }
+        btn.disabled = false; coMsg.classList.add('err');
+        if (x.d.error === 'invalid') {
+          x.d.fields.forEach(function (f) { var el = $(f === 'terms' ? '#co-terms' : '#co-' + f); if (el) el.setAttribute('aria-invalid', 'true'); });
+          coMsg.textContent = 'Vérifie ' + x.d.fields.map(function (f) { return LABELS[f] || f; }).join(', ') + '.';
+          var first = coForm.querySelector('[aria-invalid="true"]'); if (first) first.focus();
+          return;
+        }
+        coMsg.textContent = x.d.message || 'Le paiement n\u2019a pas pu démarrer. Réessaie dans un instant.';
+      })
+      .catch(function () { btn.disabled = false; coMsg.classList.add('err'); coMsg.textContent = 'Pas de connexion. Réessaie dans un instant.'; });
   });
   sync();
 
@@ -107,4 +137,67 @@
     if (navigator.clipboard) navigator.clipboard.writeText(full).then(function () { out.textContent = 'Copié ! Colle-le sur Discord ou WhatsApp.'; }, function () { out.textContent = full; });
     else out.textContent = full;
   });
+
+  /* ---------- Compte tes doigts ---------- */
+  var hands = $('#hands');
+  if (hands) {
+    var F = [
+      { id: 'auriculaire', x: -62, top: 100, h: 0 },
+      { id: 'annulaire', x: -24, top: 58 },
+      { id: 'majeur', x: 14, top: 40 },
+      { id: 'index', x: 52, top: 62 }
+    ];
+    var ROLES = [
+      { id: 'pouce', name: 'Pouces', txt: 'Sticks et boutons, comme d\u2019habitude.', min: 0 },
+      { id: 'index', name: 'Index', txt: 'Gâchettes, en clic souris si tu veux.', min: 0 },
+      { id: 'majeur', name: 'Majeurs', txt: '2 palettes au dos : sauter, recharger…', min: 2 },
+      { id: 'annulaire', name: 'Annulaires', txt: '2 palettes de plus : glisser, construire…', min: 4 }
+    ];
+    var COUNT = { 0: 4, 2: 6, 4: 8 };
+    function hand(cx, flip) {
+      var g = '<g transform="translate(' + cx + ',0)' + (flip ? ' scale(-1,1)' : '') + '">';
+      g += '<rect class="f" data-f="pouce" x="52" y="178" width="34" height="92" rx="17" transform="rotate(42 69 270)"/>';
+      g += '<rect class="palm" x="-82" y="170" width="164" height="140" rx="58"/>';
+      F.forEach(function (f) { g += '<rect class="f" data-f="' + f.id + '" x="' + (f.x - 17) + '" y="' + f.top + '" width="34" height="' + (205 - f.top) + '" rx="17"/>'; });
+      return g + '</g>';
+    }
+    hands.innerHTML = hand(170, false) + hand(470, true) +
+      '<text class="tag" x="170" y="328" text-anchor="middle">Main gauche</text><text class="tag" x="470" y="328" text-anchor="middle">Main droite</text>';
+    var roles = $('#roles');
+    roles.innerHTML = ROLES.map(function (r) { return '<li data-r="' + r.id + '"><b>' + r.name + '</b><span>' + r.txt + '</span></li>'; }).join('');
+    var fnum = $('#fnum'), shown = 8, anim = null;
+    function setMode(m) {
+      m = Number(m);
+      document.querySelectorAll('.modes button').forEach(function (b) { b.setAttribute('aria-checked', String(Number(b.dataset.mode) === m)); });
+      ROLES.forEach(function (r) {
+        var on = m >= r.min;
+        hands.querySelectorAll('[data-f="' + r.id + '"]').forEach(function (el) {
+          if (on && !el.classList.contains('on')) { el.classList.add('new'); setTimeout(function () { el.classList.remove('new'); }, 500); }
+          el.classList.toggle('on', on);
+        });
+        var li = roles.querySelector('[data-r="' + r.id + '"]');
+        li.classList.toggle('on', on); li.classList.toggle('off', !on);
+      });
+      var target = COUNT[m]; clearInterval(anim);
+      anim = setInterval(function () {
+        if (shown === target) { clearInterval(anim); return; }
+        shown += shown < target ? 1 : -1; fnum.textContent = shown;
+      }, 90);
+      $('#fcount-txt').textContent = 'doigts en jeu sur 10';
+    }
+    document.querySelectorAll('.modes button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+    // Démo : quand la section arrive à l'écran, on part de la manette classique et on monte à 8
+    var played = false;
+    if ('IntersectionObserver' in window) {
+      var io2 = new IntersectionObserver(function (en) {
+        if (played || !en[0].isIntersecting) return;
+        played = true; io2.disconnect();
+        setMode(0); shown = 4; fnum.textContent = '4';
+        setTimeout(function () { setMode(2); }, 1100);
+        setTimeout(function () { setMode(4); }, 2300);
+      }, { threshold: .45 });
+      io2.observe(hands);
+    }
+    setMode(4); shown = 8; fnum.textContent = '8';
+  }
 })();

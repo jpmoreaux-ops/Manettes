@@ -31,7 +31,7 @@
 <header class="nav">
   <a class="logo" href="#top" aria-label="Padz, accueil">PADZ</a>
   <nav class="nav-links" aria-label="Navigation">
-    <a href="#upgrades">Upgrades</a><a href="#reflexe">Test réflexe</a><a href="#calcul">Le calcul</a><a href="#loadout">Commander</a>
+    <a href="#upgrades">Upgrades</a><a href="#reflexe">Test réflexe</a><a href="#doigts">Tes doigts</a><a href="#loadout">Commander</a>
   </nav>
   <a class="btn btn-lime btn-sm" href="#loadout">Dès 159,99 €</a>
 </header>
@@ -51,7 +51,7 @@
         <a class="btn btn-ghost" href="#reflexe">Teste ton réflexe</a>
       </div>
       <ul class="stats">
-        <li><b>+4</b><span>boutons au dos</span></li>
+        <li><b>8<small>/10</small></b><span>doigts en jeu</span></li>
         <li><b>1,5<small>mm</small></b><span>course de gâchette</span></li>
         <li><b>0</b><span>appli à installer</span></li>
       </ul>
@@ -121,16 +121,20 @@
     </div>
   </section>
 
-  <!-- CALCUL -->
-  <section class="calc" id="calcul">
-    <header class="sec-head"><p class="hud">// SCOREBOARD</p><h2>Fais le calcul.</h2></header>
-    <div class="board" role="table" aria-label="Comparatif de prix">
-      <div class="row head" role="row"><span role="columnheader">Manette</span><span role="columnheader">Palettes</span><span role="columnheader">Vibrations</span><span role="columnheader">Prix<sup>1</sup></span><span role="columnheader">Tu paies en plus</span></div>
-      <div class="row us" role="row"><span role="cell"><b class="logo-sm">PADZ</b> <i class="mvp">MVP</i></span><span role="cell">Jusqu'à 4</span><span role="cell">Oui</span><span role="cell">dès 159,99 €</span><span role="cell" class="lime">0 €</span></div>
-      <div class="row" role="row"><span role="cell">Sony DualSense Edge</span><span role="cell">2</span><span role="cell">Oui</span><span role="cell">219,99 €</span><span role="cell" class="red">+60 €</span></div>
-      <div class="row" role="row"><span role="cell">SCUF Omega</span><span role="cell">4</span><span role="cell">Non<sup>2</sup></span><span role="cell">234,99 €</span><span role="cell" class="red">+65 €</span></div>
+  <!-- DOIGTS -->
+  <section class="fingers" id="doigts">
+    <header class="sec-head"><p class="hud">// COMPTE TES DOIGTS</p><h2>Combien de doigts<br>jouent vraiment ?</h2><p class="lead">Avec une manette classique, tes pouces font les sticks et les boutons, tes index les gâchettes. Le reste se contente de tenir. Choisis ta manette :</p></header>
+    <div class="modes" role="radiogroup" aria-label="Type de manette">
+      <button type="button" role="radio" aria-checked="false" data-mode="0">Manette classique</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="2">Padz 2 palettes</button>
+      <button type="button" role="radio" aria-checked="true" data-mode="4">Padz 4 palettes</button>
     </div>
-    <p class="notes"><sup>1</sup> Prix de vente conseillés relevés le 21/12/2026 : DualSense Edge sur la boutique PlayStation Belgique, SCUF Omega (PS5) sur la boutique SCUF Europe. À nombre de palettes égal : Edge comparée à la Padz 2 palettes (159,99 €), SCUF Omega à la Padz 4 palettes (169,99 €). Les prix des autres marques peuvent changer. <sup>2</sup> La SCUF Omega n'a ni vibrations ni gâchettes adaptatives ; une Padz garde celles de la DualSense.</p>
+    <div class="hands-wrap">
+      <svg class="hands" id="hands" viewBox="0 0 640 330" role="img" aria-labelledby="fcount-txt"></svg>
+      <div class="fcount"><p class="fbig"><b id="fnum">8</b><span>/10</span></p><p id="fcount-txt" class="ftxt">doigts en jeu</p></div>
+    </div>
+    <ul class="roles" id="roles"></ul>
+    <p class="price-line">Le niveau des manettes pro. <span class="lime">Dès 159,99&nbsp;€</span>, une vraie DualSense comprise.</p>
   </section>
 
   <!-- LOADOUT -->
@@ -170,8 +174,7 @@
         </ul>
         <div class="total"><span>Total</span><b id="total">169,99 €</b></div>
         <button class="btn btn-lime btn-block" type="submit" id="buy">Je la veux <span class="arrow">→</span></button>
-        <p class="buy-msg" id="buy-msg" aria-live="polite"></p>
-        <p class="buy-note">Montée à la commande · expédiée sous 48 h ouvrées · livraison offerte</p>
+                <p class="buy-note">Montée à la commande · expédiée sous 48 h ouvrées · livraison offerte</p>
       </form>
     </div>
   </section>
@@ -187,10 +190,10 @@
       <li><b>Une vraie DualSense</b> officielle, neuve. Vibrations, haptique, batterie d'origine : tout est là.</li>
     </ul>
     <div class="gallery">
-      <img src="assets/photos/galerie-1.jpg" alt="L'atelier Padz" loading="lazy">
-      <img src="assets/photos/galerie-2.jpg" alt="Manette ouverte pendant le montage" loading="lazy">
+      <img src="assets/photos/atelier-1.jpg" alt="Manette Padz sur le tapis de montage" loading="lazy">
+      <img src="assets/photos/atelier-2.jpg" alt="Manette ouverte pendant le montage" loading="lazy">
       <img src="assets/photos/galerie-4.jpg" alt="Les 4 versions de la manette" loading="lazy">
-      <img src="assets/photos/galerie-6.jpg" alt="Manette dans son colis" loading="lazy">
+      <img src="assets/photos/galerie-5.jpg" alt="Garantie 2 ans sur toute la manette" loading="lazy">
     </div>
   </section>
 
@@ -202,7 +205,7 @@
     <details><summary>Comment je règle les palettes ?</summary><p>Sur la manette, en quelques secondes, sans appli. Tu choisis quel bouton va sur quelle palette.</p></details>
     <details><summary>Comment je règle les gâchettes ?</summary><p>Avec les butées du kit, en quelques secondes : course normale, course courte, ou clic sec comme une souris.</p></details>
     <details><summary>Quand est-ce que je la reçois ?</summary><p>On la monte à la commande et on l'expédie sous 48 h ouvrées. Livraison offerte en Belgique, ou en point relais en France.</p></details>
-    <details><summary>Comment je paie ?</summary><p>Par Bancontact ou par virement bancaire, via Mollie, un service de paiement sécurisé.</p></details>
+    <details><summary>Comment je paie ?</summary><p>Par Bancontact ou par virement bancaire, via Mollie, un service de paiement sécurisé. Avec Bancontact, la commande est confirmée tout de suite. Par virement, on lance le montage dès que le paiement arrive.</p></details>
   </section>
 
   <section class="final">
@@ -219,6 +222,35 @@
 </footer>
 
 <div class="buybar" id="buybar"><span><b id="bb-name">4 palettes</b><small id="bb-price">169,99 €</small></span><a class="btn btn-lime btn-sm" href="#loadout">Je la veux</a></div>
+
+
+<dialog class="co" id="checkout" aria-labelledby="co-title">
+  <form class="co-form" id="co-form" novalidate>
+    <header class="co-head"><h2 id="co-title">Ta commande</h2><button class="co-x" type="button" id="co-close" aria-label="Fermer">✕</button></header>
+    <p class="co-sum"><b id="co-item">Padz 4 palettes, blanc et noir</b><span id="co-price">169,99 €</span></p>
+    <fieldset class="co-grid">
+      <legend>Livraison</legend>
+      <label class="full">Nom et prénom<input id="co-name" name="name" autocomplete="name" required></label>
+      <label>E-mail<input id="co-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone<input id="co-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Rue et numéro<input id="co-street" name="street" autocomplete="street-address" required></label>
+      <label>Code postal<input id="co-postal" name="postal" autocomplete="postal-code" inputmode="numeric" required></label>
+      <label>Ville<input id="co-city" name="city" autocomplete="address-level2" required></label>
+      <label class="full">Pays<select id="co-country" name="country" autocomplete="country"><option value="BE">Belgique (livraison à domicile)</option><option value="FR">France (en point relais près de chez toi)</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Paiement sécurisé via Mollie</legend>
+      <div class="pay">
+        <label><input type="radio" name="method" value="bancontact" checked><span><b>Bancontact</b><small>Carte ou appli, confirmé tout de suite</small></span></label>
+        <label><input type="radio" name="method" value="virement"><span><b>Virement bancaire</b><small>Montage lancé à la réception du paiement</small></span></label>
+      </div>
+    </fieldset>
+    <label class="terms"><input type="checkbox" id="co-terms"><span>J'accepte les <a href="legal-v2.html#cgv" target="_blank" rel="noopener">conditions de vente</a> et j'ai lu mon <a href="legal-v2.html#retractation" target="_blank" rel="noopener">droit de rétractation</a>.</span></label>
+    <button class="btn btn-lime btn-block" type="submit" id="co-pay">Payer <span id="co-pay-amt">169,99 €</span> <span class="arrow">→</span></button>
+    <p class="co-msg" id="co-msg" role="status" aria-live="polite"></p>
+    <p class="co-safe">Tu es redirigé vers la page sécurisée de Mollie. Padz ne voit jamais tes données bancaires.</p>
+  </form>
+</dialog>
 
 <template id="padz-glb" data-src="assets/3d/dualsense.glb"></template>
 <template id="padz-tex" data-src="assets/3d/texture.jpg"></template>
