@@ -3,624 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padz | Manettes PS5 à palettes</title>
-<meta name="description" content="Joue comme un pro, paie comme un joueur. Manettes PS5 à palettes et gâchettes réglables, montées à la main en Belgique. Dès 159,99 €, livraison offerte.">
-<meta name="theme-color" content="#E7D5BA">
+<title>Padz | Tu as 10 doigts. Ta manette en utilise 4.</title>
+<meta name="description" content="Manette PS5 avec 4 palettes au dos, gâchettes clic souris et grips. Une vraie DualSense, montée à la main en Belgique. Dès 159,99 €, livraison offerte.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="Padz : tu as 10 doigts, ta manette en utilise 4">
+<meta property="og:description" content="La DualSense avec 4 palettes au dos et des gâchettes clic souris. Dès 159,99 €.">
+<meta property="og:image" content="assets/photos/dos-4-blanc.jpg">
+<meta property="og:type" content="product">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preload" href="assets/fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/v2.css">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.js"}}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Padz – Manette PS5 à palettes","brand":{"@type":"Brand","name":"Padz"},"image":"assets/photos/dos-4-blanc.jpg","description":"DualSense officielle neuve avec palettes arrière reprogrammables, gâchettes réglables et grips, montée à la main en Belgique.","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"159.99","highPrice":"169.99","offerCount":"4"}}
+</script>
 </head>
 <body>
-
-<!-- Visuels de la manette (réutilisés partout via <use>) -->
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="g-shade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
-      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".24"/>
-    </linearGradient>
-    <radialGradient id="g-cap" cx=".38" cy=".32" r=".8">
-      <stop offset="0" stop-color="#55555c"/>
-      <stop offset="1" stop-color="#141416"/>
-    </radialGradient>
-    <radialGradient id="g-cap-sand" cx=".38" cy=".32" r=".8">
-      <stop offset="0" stop-color="#F5EADB"/>
-      <stop offset="1" stop-color="#C9B48F"/>
-    </radialGradient>
-    <radialGradient id="g-cap-light" cx=".38" cy=".32" r=".8">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#D9D5CC"/>
-    </radialGradient>
-    <linearGradient id="g-trig" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".4"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".28"/>
-    </linearGradient>
-    <filter id="f-soft" x="-30%" y="-300%" width="160%" height="700%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-
-    <path id="half" d="M324,76 L214,76 C182,76 158,82 140,96 C112,118 98,160 90,215 C82,270 84,330 104,366 C120,394 160,398 180,378 C198,360 210,326 232,304 C250,288 270,284 324,284 Z"/>
-    <path id="face-half" d="M324,168 L244,168 C220,168 206,184 202,206 C197,234 206,272 236,310 L324,310 Z"/>
-    <path id="plate-half" d="M324,150 L252,150 C216,150 192,170 178,204 C162,246 162,300 178,340 C188,362 206,360 216,340 C228,316 242,300 264,292 C284,286 302,284 324,284 Z"/>
-
-    <clipPath id="clip-body">
-      <use href="#half"/>
-      <use href="#half" transform="matrix(-1 0 0 1 640 0)"/>
-    </clipPath>
-    <g id="body">
-      <use href="#half"/>
-      <use href="#half" transform="matrix(-1 0 0 1 640 0)"/>
-    </g>
-
-    <g id="paddles-outer">
-      <rect x="158" y="252" width="26" height="98" rx="13" transform="rotate(14 171 301)"/>
-      <rect x="456" y="252" width="26" height="98" rx="13" transform="rotate(-14 469 301)"/>
-    </g>
-    <g id="paddles-inner">
-      <rect x="208" y="228" width="22" height="72" rx="11" transform="rotate(6 219 264)"/>
-      <rect x="410" y="228" width="22" height="72" rx="11" transform="rotate(-6 421 264)"/>
-    </g>
-
-    <g id="back-base">
-      <ellipse cx="320" cy="400" rx="210" ry="12" fill="#2E1D04" opacity=".22" filter="url(#f-soft)"/>
-      <rect x="148" y="42" width="90" height="58" rx="24" style="fill:var(--back)"/>
-      <rect x="402" y="42" width="90" height="58" rx="24" style="fill:var(--back)"/>
-      <rect x="148" y="42" width="90" height="58" rx="24" fill="#000" opacity=".22"/>
-      <rect x="402" y="42" width="90" height="58" rx="24" fill="#000" opacity=".22"/>
-      <use href="#body" style="fill:var(--back)"/>
-      <g clip-path="url(#clip-body)">
-        <use href="#plate-half" style="fill:var(--back-plate)"/>
-        <use href="#plate-half" transform="matrix(-1 0 0 1 640 0)" style="fill:var(--back-plate)"/>
-      </g>
-      <use href="#body" fill="url(#g-shade)"/>
-      <path d="M150 122 C230 106 410 106 490 122" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="2"/>
-      <rect x="302" y="82" width="36" height="11" rx="5.5" fill="#000" opacity=".4"/>
-      <circle cx="320" cy="236" r="9" style="fill:var(--psbtn)" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
-    </g>
-  </defs>
-
-  <symbol id="pad-front" viewBox="0 0 640 420">
-    <ellipse cx="320" cy="400" rx="210" ry="12" fill="#2E1D04" opacity=".22" filter="url(#f-soft)"/>
-    <rect x="146" y="60" width="84" height="30" rx="12" style="fill:var(--shell)"/>
-    <rect x="410" y="60" width="84" height="30" rx="12" style="fill:var(--shell)"/>
-    <rect x="146" y="60" width="84" height="30" rx="12" fill="#000" opacity=".2"/>
-    <rect x="410" y="60" width="84" height="30" rx="12" fill="#000" opacity=".2"/>
-    <use href="#body" style="fill:var(--shell)"/>
-    <g clip-path="url(#clip-body)">
-      <use href="#face-half" style="fill:var(--face)"/>
-      <use href="#face-half" transform="matrix(-1 0 0 1 640 0)" style="fill:var(--face)"/>
-    </g>
-    <use href="#body" fill="url(#g-shade)"/>
-    <rect x="222" y="78" width="196" height="90" rx="14" style="fill:var(--shell)"/>
-    <rect x="222" y="78" width="196" height="90" rx="14" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
-    <path d="M227 98 L227 150 M413 98 L413 150" style="stroke:var(--glow)" stroke-width="3" stroke-linecap="round"/>
-    <rect x="196" y="90" width="9" height="22" rx="4.5" style="fill:var(--btn)"/>
-    <rect x="435" y="90" width="9" height="22" rx="4.5" style="fill:var(--btn)"/>
-    <g style="fill:var(--btn)">
-      <rect x="150" y="126" width="20" height="25" rx="6"/>
-      <rect x="150" y="169" width="20" height="25" rx="6"/>
-      <rect x="125" y="150" width="25" height="20" rx="6"/>
-      <rect x="170" y="150" width="25" height="20" rx="6"/>
-    </g>
-    <g style="fill:var(--btn)" stroke="#000" stroke-opacity=".14" stroke-width="2">
-      <circle cx="480" cy="130" r="13"/>
-      <circle cx="480" cy="190" r="13"/>
-      <circle cx="450" cy="160" r="13"/>
-      <circle cx="510" cy="160" r="13"/>
-    </g>
-    <circle cx="256" cy="232" r="36" style="fill:var(--ring)"/>
-    <circle cx="256" cy="232" r="27" style="fill:var(--cap)"/>
-    <circle cx="256" cy="232" r="19" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
-    <circle cx="384" cy="232" r="36" style="fill:var(--ring)"/>
-    <circle cx="384" cy="232" r="27" style="fill:var(--cap)"/>
-    <circle cx="384" cy="232" r="19" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
-    <circle cx="320" cy="246" r="9" style="fill:var(--psbtn)" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/>
-    <rect x="306" y="266" width="28" height="6" rx="3" style="fill:var(--mic)"/>
-  </symbol>
-
-  <symbol id="padz-word" viewBox="0 0 3690 857"><path d="M514,72C646.7,72 739,95.5 791,142.5C843,189.5 869,255.7 869,341C869,399.7 858.7,449.5 838,490.5C817.3,531.5 781,563.5 729,586.5C677,609.5 605.3,621 514,621L306,621L306,797L60,797C65.3,667.7 68,546.7 68,434C68,321.3 65.3,200.3 60,71L306,71L306,72ZM444,428C499.3,428 540.8,425.8 568.5,421.5C596.2,417.2 615.5,409.3 626.5,398C637.5,386.7 643,370 643,348C643,326 637.8,309.5 627.5,298.5C617.2,287.5 598.2,280 570.5,276C542.8,272 500.7,270 444,270L306,270L306,428ZM1600,797C1587.3,759 1570.3,711.3 1549,654L1230,654L1180,797L929,797L1209,71L1577,71L1859,797ZM1492,498C1466.7,428 1440.7,358 1414,288L1390,223C1366.7,283.7 1332.3,375.3 1287,498ZM2745,429C2745,503 2728.3,567.7 2695,623C2661.7,678.3 2611.7,721.2 2545,751.5C2478.3,781.8 2396.3,797 2299,797C2239.7,797 2179.3,797 2118,797C2056.7,797 1994.7,796.7 1932,796C1937.3,664.7 1940,542.3 1940,429C1940,314.3 1937.3,194.7 1932,70C2011.3,63.3 2118,60 2252,60C2377.3,60 2476.3,75.2 2549,105.5C2621.7,135.8 2672.5,177.8 2701.5,231.5C2730.5,285.2 2745,351 2745,429ZM2327,598C2389,598 2430.3,583 2451,553C2471.7,523 2482,481.7 2482,429C2482,378.3 2471.2,337.3 2449.5,306C2427.8,274.7 2387,259 2327,259C2262.3,259 2214,261 2182,265L2182,598ZM3471,592C3491,591.3 3514.3,590.3 3541,589C3567.7,587.7 3597.3,586.7 3630,586C3625.3,617.3 3622.5,648.7 3621.5,680C3620.5,711.3 3620,750.3 3620,797L2853,797L2853,574C2889.7,553.3 2929.7,527.8 2973,497.5C3016.3,467.2 3072.3,427.3 3141,378C3205,331.3 3251.3,298 3280,278C3227.3,278.7 3121.7,282.3 2963,289C2908.3,291.7 2871.7,293.3 2853,294C2853,244.7 2852.5,203.3 2851.5,170C2850.5,136.7 2848.3,103.7 2845,71L3620,71L3620,295C3584.7,318.3 3519.3,363.7 3424,431C3317.3,507 3235,563.3 3177,600C3215,599.3 3313,596.7 3471,592Z"/></symbol>
-
-  <symbol id="pad-back-4" viewBox="0 0 640 420">
-    <use href="#back-base"/>
-    <g style="fill:var(--paddle);stroke:var(--paddle-edge)" stroke-width="2.5">
-      <use href="#paddles-outer"/>
-      <use href="#paddles-inner"/>
-    </g>
-      <use href="#padz-word" x="262" y="176" width="116" height="27" style="fill:var(--logo)"/>
-  </symbol>
-
-  <symbol id="pad-back-2" viewBox="0 0 640 420">
-    <use href="#back-base"/>
-    <g style="fill:var(--paddle);stroke:var(--paddle-edge)" stroke-width="2.5">
-      <use href="#paddles-outer"/>
-    </g>
-      <use href="#padz-word" x="262" y="176" width="116" height="27" style="fill:var(--logo)"/>
-  </symbol>
-
-  <!-- Gâchette R2 vue de profil, sous l'épaule de la manette -->
-  <symbol id="trigger" viewBox="0 0 400 400">
-    <ellipse cx="210" cy="362" rx="130" ry="10" fill="#2E1D04" opacity=".2" filter="url(#f-soft)"/>
-    <path d="M150 150 C226 140 300 182 314 252 C322 298 302 338 262 352 C248 357 236 347 238 332 C244 288 226 246 184 222 C162 210 150 196 150 150 Z" style="fill:var(--shell)"/>
-    <path d="M150 150 C226 140 300 182 314 252 C322 298 302 338 262 352 C248 357 236 347 238 332 C244 288 226 246 184 222 C162 210 150 196 150 150 Z" fill="url(#g-trig)"/>
-    <rect x="40" y="70" width="270" height="104" rx="46" style="fill:var(--shell)"/>
-    <rect x="40" y="70" width="270" height="104" rx="46" fill="url(#g-shade)"/>
-    <rect x="40" y="70" width="270" height="104" rx="46" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
-    <rect x="232" y="88" width="58" height="22" rx="11" fill="#000" opacity=".18"/>
-    <g fill="none" stroke="#2E1D04" stroke-width="8" stroke-linecap="round">
-      <path d="M290 372 L308 394"/>
-      <path d="M262 378 L263 398"/>
-      <path d="M318 350 L346 360"/>
-    </g>
-  </symbol>
-
-
-  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h2.4l2.3 11h11.2L21 7.5H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/></g></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4 7.4 4c2 0 3.4 1.1 4.6 2.8C13.2 5.1 14.6 4 16.6 4 20 4 22.3 7.4 21 10.8 19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></g></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></g></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4l-5.4 3 1.2-6-4.5-4.1 6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-paddles" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 13c3-3 8-4 13-4s10 1 13 4c4 5 7 15 6 23-.6 4.5-5 5.5-7.5 2L30 31H18l-5.5 7c-2.5 3.5-6.9 2.5-7.5-2-1-8 2-18 6-23z"/><rect x="12.5" y="19" width="4" height="11" rx="2" transform="rotate(10 14.5 24.5)"/><rect x="18.5" y="18" width="3.6" height="9" rx="1.8"/><rect x="25.9" y="18" width="3.6" height="9" rx="1.8"/><rect x="31.5" y="19" width="4" height="11" rx="2" transform="rotate(-10 33.5 24.5)"/></g></symbol>
-  <symbol id="i-magnet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 8v17a12 12 0 0024 0V8h-8v17a4 4 0 01-8 0V8z"/><path d="M12 15h8M28 15h8"/><path d="M7 38l-3 3M41 38l3 3M24 43v3" stroke-linecap="round"/></g></symbol>
-  <symbol id="i-trigger" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="26" height="12" rx="6"/><path d="M18 20c7 0 13 5 14 12 .6 4-1.5 7.5-5 8.5-1.8.5-3-.8-2.8-2.6.6-5.4-2-9.6-6.2-11.4"/><path d="M36 36l4 4M33 41l1 4M38 31l5 1"/></g></symbol>
-  <symbol id="i-tag" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 24V8a2 2 0 012-2h16l18 18-18 18z"/><circle cx="15" cy="15" r="3"/></g></symbol>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs></defs>
+<symbol id="padz-word" viewBox="0 0 3690 857"><path d="M514,72C646.7,72 739,95.5 791,142.5C843,189.5 869,255.7 869,341C869,399.7 858.7,449.5 838,490.5C817.3,531.5 781,563.5 729,586.5C677,609.5 605.3,621 514,621L306,621L306,797L60,797C65.3,667.7 68,546.7 68,434C68,321.3 65.3,200.3 60,71L306,71L306,72ZM444,428C499.3,428 540.8,425.8 568.5,421.5C596.2,417.2 615.5,409.3 626.5,398C637.5,386.7 643,370 643,348C643,326 637.8,309.5 627.5,298.5C617.2,287.5 598.2,280 570.5,276C542.8,272 500.7,270 444,270L306,270L306,428ZM1600,797C1587.3,759 1570.3,711.3 1549,654L1230,654L1180,797L929,797L1209,71L1577,71L1859,797ZM1492,498C1466.7,428 1440.7,358 1414,288L1390,223C1366.7,283.7 1332.3,375.3 1287,498ZM2745,429C2745,503 2728.3,567.7 2695,623C2661.7,678.3 2611.7,721.2 2545,751.5C2478.3,781.8 2396.3,797 2299,797C2239.7,797 2179.3,797 2118,797C2056.7,797 1994.7,796.7 1932,796C1937.3,664.7 1940,542.3 1940,429C1940,314.3 1937.3,194.7 1932,70C2011.3,63.3 2118,60 2252,60C2377.3,60 2476.3,75.2 2549,105.5C2621.7,135.8 2672.5,177.8 2701.5,231.5C2730.5,285.2 2745,351 2745,429ZM2327,598C2389,598 2430.3,583 2451,553C2471.7,523 2482,481.7 2482,429C2482,378.3 2471.2,337.3 2449.5,306C2427.8,274.7 2387,259 2327,259C2262.3,259 2214,261 2182,265L2182,598ZM3471,592C3491,591.3 3514.3,590.3 3541,589C3567.7,587.7 3597.3,586.7 3630,586C3625.3,617.3 3622.5,648.7 3621.5,680C3620.5,711.3 3620,750.3 3620,797L2853,797L2853,574C2889.7,553.3 2929.7,527.8 2973,497.5C3016.3,467.2 3072.3,427.3 3141,378C3205,331.3 3251.3,298 3280,278C3227.3,278.7 3121.7,282.3 2963,289C2908.3,291.7 2871.7,293.3 2853,294C2853,244.7 2852.5,203.3 2851.5,170C2850.5,136.7 2848.3,103.7 2845,71L3620,71L3620,295C3584.7,318.3 3519.3,363.7 3424,431C3317.3,507 3235,563.3 3177,600C3215,599.3 3313,596.7 3471,592Z"/></symbol>
 </svg>
 
-<div class="topline" aria-hidden="true"></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Livraison offerte</span><span>Garantie 2 ans</span><span>Montée à la main en Belgique</span><span>Expédiée sous 48 h</span><span>14 jours pour changer d'avis</span>
+  <span>Livraison offerte</span><span>Garantie 2 ans</span><span>Montée à la main en Belgique</span><span>Expédiée sous 48 h</span><span>14 jours pour changer d'avis</span>
+</div></div>
 
-<header class="site-header">
-  <div class="nav-capsule">
-    <a class="logo logo--nav" href="#top" aria-label="Padz, accueil"><span class="logo-word" aria-hidden="true">PADZ</span></a>
-
-    <nav class="main-nav" aria-label="Navigation principale">
-      <a class="nav-link" href="#produit" data-spy="produit setup">Les manettes</a>
-      <a class="nav-link" href="#comparer" data-spy="comparer">Comparatif</a>
-      <a class="nav-link" href="#histoire" data-spy="histoire">L'atelier</a>
-      <a class="nav-link" href="#questions" data-spy="questions">FAQ</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="icon-btn cart-btn" type="button" aria-label="Ouvrir le panier, vide" aria-controls="cart">
-        <svg><use href="#i-cart"/></svg>
-        <span class="cart-count" hidden>0</span>
-      </button>
-      <a class="btn btn-ink btn-nav" href="#produit">Commander</a>
-      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
-        <svg><use href="#i-menu"/></svg>
-      </button>
-    </div>
-  </div>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Padz, accueil">PADZ</a>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="#upgrades">Upgrades</a><a href="#reflexe">Test réflexe</a><a href="#calcul">Le calcul</a><a href="#loadout">Commander</a>
+  </nav>
+  <a class="btn btn-lime btn-sm" href="#loadout">Dès 159,99 €</a>
 </header>
 
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="mm-head">
-    <a class="logo logo--nav" href="#top" aria-label="Padz, accueil"><span class="logo-word" aria-hidden="true">PADZ</span></a>
-    <button class="icon-btn mm-close" type="button" aria-label="Fermer le menu"><svg><use href="#i-close"/></svg></button>
-  </div>
-  <nav class="mm-links" aria-label="Menu principal">
-    <a href="#produit" data-spy="produit setup">Les manettes</a>
-    <a href="#comparer" data-spy="comparer">Comparatif</a>
-    <a href="#histoire" data-spy="histoire">L'atelier</a>
-    <a href="#questions" data-spy="questions">FAQ</a>
-  </nav>
-  <div class="mm-foot">
-    <a class="btn btn-salmon btn-block" href="#produit">Commander ma manette</a>
-  </div>
-</div>
-
 <main id="top">
-
   <!-- HERO -->
   <section class="hero">
-
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <h1><span class="h1-line">Joue comme un pro.</span> <span class="h1-line">Paie comme un joueur.</span></h1>
-        <p class="hero-sub">Une vraie DualSense, des palettes au dos et des gâchettes réglables. Montée à la main en Belgique.</p>
-        <a class="btn btn-salmon" href="#produit">Choisir ma manette</a>
+    <div class="hero-copy">
+      <p class="hud">// MANETTE PS5 PRO · MONTÉE EN BELGIQUE</p>
+      <h1>
+        <span class="l1">Tu as <em>10</em> doigts.</span>
+        <span class="l2">Ta manette en utilise <s>4</s><b class="eight">8</b>.</span>
+      </h1>
+      <p class="hero-sub">Une vraie DualSense, avec 4 palettes au dos et des gâchettes clic souris. Tu sautes, tu recharges, tu glisses. Sans jamais lâcher les sticks.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="#loadout">Débloque tes doigts <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#reflexe">Teste ton réflexe</a>
       </div>
-      <div class="hero-visual" data-color="blanc">
-        <div class="hero-halo" aria-hidden="true"></div>
-        <!-- v44 : vidéo (video-v43/hero.mp4) jouée quand le haut de page est à l'écran. Elle passe une fois avec les textes, puis la manette 3D prend le relais. -->
-        <video class="hero-video" muted playsinline preload="auto" aria-hidden="true">
-          <source src="assets/video/hero.mp4" type="video/mp4">
-        </video>
-        <p class="hero-caption" aria-live="polite"><b></b><span></span></p>
-        <svg class="hero-pad" data-photo="face-{color}" viewBox="0 0 640 420" role="img" aria-label="Manette PS5 Padz blanc et noir"><use href="#pad-front"/></svg>
-        <div class="p3d p3d--hero" data-3d data-tour>
-          <canvas class="p3d-canvas" role="img" aria-label="Manette Padz en 3D qui montre ses palettes, ses gâchettes et ses grips."></canvas>
-          <div class="hero-callout" aria-live="polite">
-            <svg class="hc-svg" aria-hidden="true"><path class="hc-line"/><circle class="hc-dot" r="7"/></svg>
-            <p class="hc-label"><b></b><span></span></p>
-          </div>
+      <ul class="stats">
+        <li><b>+4</b><span>boutons au dos</span></li>
+        <li><b>1,5<small>mm</small></b><span>course de gâchette</span></li>
+        <li><b>0</b><span>appli à installer</span></li>
+      </ul>
+    </div>
+    <div class="hero-stage" data-color="blanc">
+      <div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+      <img class="hero-poster" src="assets/photos/face-blanc.jpg" alt="" aria-hidden="true">
+      <div class="p3d p3d--hero" data-3d data-tour>
+        <canvas class="p3d-canvas" role="img" aria-label="Manette Padz en 3D qui montre ses palettes, ses gâchettes et ses grips."></canvas>
+        <div class="hero-callout" aria-live="polite">
+          <svg class="hc-svg" aria-hidden="true"><path class="hc-line"/><circle class="hc-dot" r="7"/></svg>
+          <p class="hc-label"><b></b><span></span></p>
         </div>
-        <div class="hero-badge"><span>Dès<br><span data-bind="base-price-min">159,99&nbsp;€</span></span></div>
       </div>
+      <p class="drag-hint">↻ Attrape-la, fais-la tourner</p>
+      <div class="price-tag"><small>dès</small>159,99&nbsp;€</div>
     </div>
   </section>
 
-  <p class="proof-strip"><span class="pi">Garantie 2 ans</span> <span class="sep" aria-hidden="true">|</span> <span class="pi">Livraison offerte</span> <span class="sep" aria-hidden="true">|</span> <span class="pi">14 jours pour changer d'avis</span></p>
+  <!-- PROBLÈME -->
+  <section class="problem">
+    <p class="big">Pour sauter en visant, tu lâches le stick droit.<br><span class="dim">Pendant ce temps-là, tu ne vises plus.</span><br><span class="lime">L'autre, si.</span></p>
+  </section>
 
-  <!-- POURQUOI -->
-  <section class="why section-dark">
-    <div class="wrap">
-      <h2 class="center">Pourquoi Padz ?</h2>
-      <div class="why-grid">
-        <div class="why-item">
-          <svg class="why-ico"><use href="#i-paddles"/></svg>
-          <h3>Des palettes au dos</h3>
-          <p>Saute, recharge, glisse. Sans jamais lâcher les sticks.</p>
-        </div>
-        <div class="why-item">
-          <svg class="why-ico"><use href="#i-trigger"/></svg>
-          <h3>Gâchettes réglables</h3>
-          <p>Course normale, courte ou clic sec comme une souris. Tu tires avant les autres.</p>
-        </div>
-        <div class="why-item">
-          <svg class="why-ico"><use href="#i-check"/></svg>
-          <h3>Une vraie DualSense</h3>
-          <p>La manette officielle Sony, neuve. Tout ce que tu connais, en mieux.</p>
-        </div>
-        <div class="why-item">
-          <svg class="why-ico"><use href="#i-tag"/></svg>
-          <h3>Prix de joueur</h3>
-          <p>Le niveau d'une manette pro, à partir de <span data-bind="base-price-min">159,99&nbsp;€</span>.</p>
-        </div>
-      </div>
+  <!-- UPGRADES -->
+  <section class="upgrades" id="upgrades">
+    <header class="sec-head"><p class="hud">// 3 UPGRADES DÉBLOQUÉS</p><h2>Même manette.<br>Niveau au-dessus.</h2></header>
+    <div class="cards">
+      <article class="card rar-leg">
+        <p class="rarity">Légendaire</p>
+        <img src="assets/photos/dos-4-blanc.jpg" alt="Dos de la manette Padz avec 4 palettes" loading="lazy">
+        <h3>+4 palettes au dos</h3>
+        <p>Tes majeurs font le boulot. Sauter, recharger, glisser : tes pouces restent sur les sticks. Tu choisis quel bouton va où, en quelques secondes, sans appli.</p>
+        <p class="stat">+4 boutons</p>
+      </article>
+      <article class="card rar-epic">
+        <p class="rarity">Épique</p>
+        <img src="assets/photos/gachette.jpg" alt="Gâchette réglable : 7 mm de course normale, 1,5 mm en clic court" loading="lazy">
+        <h3>Gâchettes clic souris</h3>
+        <p>7 mm de course d'origine. 1,5 mm en mode clic. Un clic sec comme une souris : tu tires avant l'autre. Course normale pour la conduite, en deux secondes.</p>
+        <p class="stat">Course ÷ 4,6</p>
+      </article>
+      <article class="card rar-rare">
+        <p class="rarity">Rare</p>
+        <img src="assets/photos/galerie-3.jpg" alt="Manette Padz avec grips antidérapants" loading="lazy">
+        <h3>Grips antidérapants</h3>
+        <p>Des grips caoutchoutés texturés sur les poignées. Les mains moites en fin de ranked ne sont plus un problème.</p>
+        <p class="stat">0 glissade</p>
+      </article>
     </div>
   </section>
 
-  <!-- PRODUIT -->
-  <section class="product" id="produit">
-    <div class="wrap product-inner">
+  <!-- MINI-JEU -->
+  <section class="reflex" id="reflexe">
+    <header class="sec-head"><p class="hud">// MINI-JEU</p><h2>T'as les réflexes<br>d'un pro ?</h2><p class="lead">Clique dès que la cible devient verte. 3 manches. Partage ton score, défie tes potes.</p></header>
+    <div class="arena" id="arena" tabindex="0" role="button" aria-label="Zone de jeu : clique ou appuie sur espace pour commencer">
+      <div class="crosshair" aria-hidden="true"></div>
+      <p class="arena-msg" aria-live="polite"><b>Clique pour commencer</b><span>ou appuie sur espace</span></p>
+      <div class="arena-hud"><span>MANCHE <b id="round">0</b>/3</span><span>RECORD <b id="best">—</b></span></div>
+    </div>
+    <div class="result" id="result" hidden>
+      <p class="rank" id="rank"></p>
+      <p class="score"><span id="avg"></span><small> ms de moyenne</small></p>
+      <p class="result-txt" id="rtxt"></p>
+      <div class="result-cta"><button class="btn btn-lime" id="share" type="button">Défier un pote</button><button class="btn btn-ghost" id="again" type="button">Rejouer</button></div>
+      <p class="share-msg" id="share-msg" aria-live="polite"></p>
+    </div>
+  </section>
 
-      <div class="product-media" id="product-media" data-color="blanc">
-        <div class="thumbs" role="tablist" aria-label="Vues de la manette">
-          <button class="thumb thumb--3d is-active" type="button" role="tab" aria-selected="true" data-view="3d" aria-label="Manette en 3D, à faire tourner">
-            <span>3D<small>tourne-la</small></span>
-          </button>
-          <button class="thumb" type="button" role="tab" aria-selected="false" data-view="front" aria-label="Vue de face">
-            <svg viewBox="0 0 640 420" data-photo="face-{color}"><use href="#pad-front"/></svg>
-          </button>
-          <button class="thumb" type="button" role="tab" aria-selected="false" data-view="back" aria-label="Vue de dos, les palettes">
-            <svg viewBox="0 0 640 420" data-photo="dos-{model}-{color}"><use class="js-back" href="#pad-back-4"/></svg>
-          </button>
-          <button class="thumb" type="button" role="tab" aria-selected="false" data-view="trigger" aria-label="Gros plan sur les gâchettes réglables">
-            <svg viewBox="0 0 400 400" data-photo="gachette"><use href="#trigger"/></svg>
-          </button>
+  <!-- CALCUL -->
+  <section class="calc" id="calcul">
+    <header class="sec-head"><p class="hud">// SCOREBOARD</p><h2>Fais le calcul.</h2></header>
+    <div class="board" role="table" aria-label="Comparatif de prix">
+      <div class="row head" role="row"><span role="columnheader">Manette</span><span role="columnheader">Palettes</span><span role="columnheader">Vibrations</span><span role="columnheader">Prix<sup>1</sup></span><span role="columnheader">Tu paies en plus</span></div>
+      <div class="row us" role="row"><span role="cell"><b class="logo-sm">PADZ</b> <i class="mvp">MVP</i></span><span role="cell">Jusqu'à 4</span><span role="cell">Oui</span><span role="cell">dès 159,99 €</span><span role="cell" class="lime">0 €</span></div>
+      <div class="row" role="row"><span role="cell">Sony DualSense Edge</span><span role="cell">2</span><span role="cell">Oui</span><span role="cell">219,99 €</span><span role="cell" class="red">+60 €</span></div>
+      <div class="row" role="row"><span role="cell">SCUF Omega</span><span role="cell">4</span><span role="cell">Non<sup>2</sup></span><span role="cell">234,99 €</span><span role="cell" class="red">+65 €</span></div>
+    </div>
+    <p class="notes"><sup>1</sup> Prix de vente conseillés relevés le 21/12/2026 : DualSense Edge sur la boutique PlayStation Belgique, SCUF Omega (PS5) sur la boutique SCUF Europe. À nombre de palettes égal : Edge comparée à la Padz 2 palettes (159,99 €), SCUF Omega à la Padz 4 palettes (169,99 €). Les prix des autres marques peuvent changer. <sup>2</sup> La SCUF Omega n'a ni vibrations ni gâchettes adaptatives ; une Padz garde celles de la DualSense.</p>
+  </section>
+
+  <!-- LOADOUT -->
+  <section class="loadout" id="loadout">
+    <header class="sec-head"><p class="hud">// CHOISIS TON LOADOUT</p><h2>Ta manette.<br>Tes règles.</h2></header>
+    <div class="loadout-grid">
+      <div class="lo-stage" id="product-media" data-color="blanc">
+        <div class="p3d" data-3d>
+          <canvas class="p3d-canvas" role="img" aria-label="Manette Padz en 3D. Glisse pour la tourner."></canvas>
+          <p class="p3d-info" aria-live="polite" hidden><b></b><span></span></p>
+          <div class="p3d-chips">
+            <button class="p3d-chip" type="button" data-part="palettes">Palettes</button>
+            <button class="p3d-chip" type="button" data-part="gachettes">Gâchettes</button>
+            <button class="p3d-chip" type="button" data-part="grips">Grips</button>
+          </div>
         </div>
-
-        <div class="stage">
-          <div class="view view--3d is-active" data-view="3d">
-            <div class="p3d" data-3d>
-              <svg class="p3d-poster" viewBox="0 0 640 420" aria-hidden="true"><use href="#pad-front"/></svg>
-              <canvas class="p3d-canvas" role="img" aria-label="Manette Padz en 3D. Glisse pour la tourner."></canvas>
-              <p class="p3d-hint">Glisse pour tourner. Touche une pièce.</p>
-              <p class="p3d-info" aria-live="polite" hidden><b></b><span></span></p>
-
-            </div>
-          </div>
-          <div class="view" data-view="front">
-            <svg viewBox="0 0 640 420" data-photo="face-{color}" role="img" aria-label="Manette vue de face"><use href="#pad-front"/></svg>
-          </div>
-          <div class="view" data-view="back">
-            <svg viewBox="0 0 640 420" data-photo="dos-{model}-{color}" role="img" aria-label="Manette vue de dos avec ses palettes"><use class="js-back" href="#pad-back-4"/></svg>
-          </div>
-          <div class="view" data-view="trigger">
-            <svg viewBox="0 0 400 400" data-photo="gachette" role="img" aria-label="Gâchette réglable en gros plan"><use href="#trigger"/></svg>
-          </div>
-        </div>
+        <img class="lo-poster" src="assets/photos/dos-4-blanc.jpg" alt="" aria-hidden="true">
       </div>
-
-      <div class="product-info">
-        <h2 class="product-title">Manette PS5 <span data-bind="model-name">4 palettes</span></h2>
-        <p class="product-lead" data-bind="lead">Le setup complet des joueurs compétitifs.</p>
-        <p class="product-desc">Une DualSense officielle neuve. On l'ouvre une seule fois : pour la rendre meilleure. Dedans : <span data-bind="model-name">4 palettes</span> reprogrammables, des gâchettes réglables et des grips.</p>
-
-        <details class="acc">
-          <summary><svg class="ico"><use href="#i-box"/></svg><span>Ce qu'il y a dedans</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <ul>
-            <li><span data-bind="model-name">4 palettes</span> au dos, reprogrammables en quelques secondes, sans appli</li>
-            <li>Gâchettes réglables : course normale, courte ou clic sec comme une souris</li>
-            <li>Grips caoutchoutés antidérapants</li>
-            <li>Palettes et gâchettes signées eXtremeRate</li>
-            <li>La manette DualSense officielle, neuve, et son câble USB-C</li>
-          </ul>
-        </details>
-        <details class="acc">
-          <summary><svg class="ico"><use href="#i-plug"/></svg><span>Ça marche sur quoi ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>PS5, sans rien installer. PC et Mac aussi, en USB-C ou en Bluetooth : Steam la reconnaît directement.</p>
-        </details>
-        <details class="acc">
-          <summary><svg class="ico"><use href="#i-star"/></svg><span>Face aux autres manettes</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <ul>
-            <li><b>Manette pro officielle</b> : ≈&nbsp;220&nbsp;€, 2 boutons arrière</li>
-            <li><b>Marques pro</b> : 200 à 300&nbsp;€</li>
-            <li><b>Padz</b> : dès <span data-bind="base-price-min">159,99&nbsp;€</span>, jusqu'à 4 palettes, gâchettes réglables</li>
-          </ul>
-          <p class="acc-more"><a href="#comparer">Voir le tableau complet</a></p>
-        </details>
-
-        <fieldset class="choice">
-          <legend>Palettes</legend>
-          <div class="model-opts">
-            <label class="pill-opt">
-              <input type="radio" name="model" value="2">
-              <span class="pill"><b>2 palettes</b><small class="js-price" data-model="2">159,99&nbsp;€</small></span>
-            </label>
-            <label class="pill-opt">
-              <input type="radio" name="model" value="4" checked>
-              <span class="pill"><b>4 palettes</b><small class="js-price" data-model="4">169,99&nbsp;€</small></span>
-              <span class="tag">Le setup complet</span>
-            </label>
-          </div>
+      <form class="lo-form" id="lo-form">
+        <fieldset>
+          <legend>01 · Palettes</legend>
+          <label class="opt"><input type="radio" name="model" value="4" checked><span><b>4 palettes</b><small>Le setup complet</small><em>169,99 €</em></span></label>
+          <label class="opt"><input type="radio" name="model" value="2"><span><b>2 palettes</b><small>L'essentiel</small><em>159,99 €</em></span></label>
         </fieldset>
-
-        <fieldset class="choice">
-          <legend>Coloris : <span data-bind="color-name">Blanc et noir</span></legend>
+        <fieldset>
+          <legend>02 · Coloris</legend>
           <div class="swatches">
-            <label class="sw-opt" data-color="blanc"><input type="radio" name="color" value="blanc" checked><span class="sw"><i class="dot"></i>Blanc et noir</span></label>
-            <label class="sw-opt" data-color="noir"><input type="radio" name="color" value="noir"><span class="sw"><i class="dot"></i>Full noir</span></label>
+            <label class="sw"><input type="radio" name="color" value="blanc" checked><span><i class="dot dot-w"></i>Blanc et noir</span></label>
+            <label class="sw"><input type="radio" name="color" value="noir"><span><i class="dot dot-b"></i>Full noir</span></label>
           </div>
         </fieldset>
-
-        <div class="opt-card opt-card--static">
-          <span class="opt-head"><span class="opt-title">La <span data-bind="model-name">4 palettes</span>, tout inclus</span><span class="opt-price js-price" data-model="current">169,99&nbsp;€</span></span>
-          <ul class="opt-list">
-            <li><svg class="ico-xs"><use href="#i-check"/></svg>Gâchettes réglables : normale, courte ou clic souris</li>
-            <li><svg class="ico-xs"><use href="#i-check"/></svg>Grips caoutchoutés inclus</li>
-            <li><svg class="ico-xs"><use href="#i-check"/></svg>Aucune option, aucun supplément. Point.</li>
-          </ul>
-        </div>
-
-        <button class="btn btn-salmon btn-block add-to-cart" type="button" data-bind="cta">Ajouter au panier</button>
-        <p class="ship-note">Montée à la commande. Expédiée sous <b>48 h ouvrées</b>.</p>
-
-        <ul class="reassure">
-          <li><svg><use href="#i-heart"/></svg>Pas convaincu ? Remboursé.</li>
-          <li><svg><use href="#i-truck"/></svg>Livraison offerte</li>
+        <ul class="included">
+          <li>Gâchettes réglables : normale, courte ou clic souris</li>
+          <li>Grips caoutchoutés</li>
+          <li>DualSense officielle neuve + câble USB-C</li>
+          <li>PS5, PC et Mac (Steam la reconnaît)</li>
         </ul>
-      </div>
+        <div class="total"><span>Total</span><b id="total">169,99 €</b></div>
+        <button class="btn btn-lime btn-block" type="submit" id="buy">Je la veux <span class="arrow">→</span></button>
+        <p class="buy-msg" id="buy-msg" aria-live="polite"></p>
+        <p class="buy-note">Montée à la commande · expédiée sous 48 h ouvrées · livraison offerte</p>
+      </form>
     </div>
   </section>
 
-  <!-- SETUPS -->
-  <section class="setup section-dark" id="setup">
-    <div class="wrap">
-      <div class="section-head center">
-        <h2>Choisis ton setup.</h2>
-        <p class="sub">Officielle. Modifiée. Garantie.</p>
-        <p>2 ou 4 palettes, c'est la seule différence. Gâchettes réglables et grips sur les deux. Deux coloris, blanc et noir ou full noir, même prix.</p>
-      </div>
-      <div class="setup-grid">
-        <a class="tile tile--big" href="#produit" data-pick-model="4" data-pick-color="blanc" data-color="blanc">
-          <span class="tile-label">Le setup complet.</span>
-          <svg class="tile-pad tile-pad--big" data-photo="dos-4-{color}" viewBox="0 0 640 420" aria-hidden="true"><use href="#pad-back-4"/></svg>
-          <span class="tile-cta">La 4 palettes <span class="js-price" data-model="4">169,99&nbsp;€</span></span>
-        </a>
-        <a class="tile" href="#produit" data-pick-model="2" data-pick-color="blanc" data-color="blanc">
-          <span class="tile-label">L'essentiel.</span>
-          <svg class="tile-pad" data-photo="dos-2-blanc" viewBox="0 0 640 420" aria-hidden="true"><use href="#pad-back-2"/></svg>
-          <span class="tile-cta">La 2 palettes <span class="js-price" data-model="2">159,99&nbsp;€</span></span>
-        </a>
-        <a class="tile" href="#produit" data-pick-model="4" data-color="blanc">
-          <span class="tile-label">Gâchettes réglables.</span>
-          <svg class="tile-pad tile-pad--trigger" data-photo="gachette" viewBox="0 0 400 400" aria-hidden="true"><use href="#trigger"/></svg>
-          <span class="tile-cta">Sur les deux modèles</span>
-        </a>
-      </div>
+  <!-- PATCH NOTES -->
+  <section class="patch">
+    <header class="sec-head"><p class="hud">// PATCH NOTES</p><h2>Ce qui est inclus.<br>Sans DLC.</h2></header>
+    <ul class="notes-list">
+      <li><b>Garantie 2 ans</b> sur toute la manette, palettes et montage compris. C'est nous qui la gérons.</li>
+      <li><b>Livraison offerte</b> chez toi en Belgique, ou en point relais en France.</li>
+      <li><b>Expédiée sous 48 h ouvrées</b>, montée et testée à la main avant de partir.</li>
+      <li><b>14 jours</b> pour changer d'avis. On te rembourse dès qu'on la reçoit (retour à tes frais).</li>
+      <li><b>Une vraie DualSense</b> officielle, neuve. Vibrations, haptique, batterie d'origine : tout est là.</li>
+    </ul>
+    <div class="gallery">
+      <img src="assets/photos/galerie-1.jpg" alt="L'atelier Padz" loading="lazy">
+      <img src="assets/photos/galerie-2.jpg" alt="Manette ouverte pendant le montage" loading="lazy">
+      <img src="assets/photos/galerie-4.jpg" alt="Les 4 versions de la manette" loading="lazy">
+      <img src="assets/photos/galerie-6.jpg" alt="Manette dans son colis" loading="lazy">
     </div>
   </section>
 
-  <!-- COMPARATIF -->
-  <section class="compare" id="comparer">
-    <div class="wrap">
-      <h2 class="center">Fais le calcul.</h2>
-      <div class="cmp-scroll">
-        <table class="cmp">
-          <thead>
-            <tr>
-              <td class="cmp-empty"></td>
-              <th scope="col" class="cmp-us"><span class="logo logo--sm" role="img" aria-label="Padz"><span class="logo-word" aria-hidden="true">PADZ</span></span></th>
-              <th scope="col">Sony DualSense Edge</th>
-              <th scope="col">SCUF Omega</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Prix<sup>1</sup></th>
-              <td class="cmp-us"><b>dès <span data-bind="base-price-min">159,99&nbsp;€</span></b></td>
-              <td>219,99&nbsp;€</td>
-              <td>234,99&nbsp;€</td>
-            </tr>
-            <tr>
-              <th scope="row">Tu paies en plus<sup>5</sup></th>
-              <td class="cmp-us"><b>0&nbsp;€</b></td>
-              <td><span class="mk-txt">+&nbsp;60&nbsp;€</span></td>
-              <td><span class="mk-txt">+&nbsp;65&nbsp;€</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Palettes à l'arrière</th>
-              <td class="cmp-us"><span class="mk-txt">Jusqu'à 4</span></td>
-              <td><span class="mk-txt">2</span></td>
-              <td><span class="mk-txt">4</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Vibrations et retour haptique<sup>2</sup></th>
-              <td class="cmp-us"><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-              <td><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-              <td><svg class="mk mk--no" role="img" aria-label="Non"><use href="#i-cross"/></svg></td>
-            </tr>
-            <tr>
-              <th scope="row">Batterie d'une DualSense classique<sup>3</sup></th>
-              <td class="cmp-us"><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-              <td><span class="mk-txt">Plus courte</span></td>
-              <td><span class="mk-txt">Non précisé</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Montée à la main en Belgique</th>
-              <td class="cmp-us"><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-              <td><svg class="mk mk--no" role="img" aria-label="Non"><use href="#i-cross"/></svg></td>
-              <td><svg class="mk mk--no" role="img" aria-label="Non"><use href="#i-cross"/></svg></td>
-            </tr>
-            <tr>
-              <th scope="row">Garantie 2 ans<sup>4</sup></th>
-              <td class="cmp-us"><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-              <td><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-              <td><svg class="mk" role="img" aria-label="Oui"><use href="#i-check"/></svg></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="cmp-note"><sup>1</sup> Prix de vente conseillés relevés le 21/12/2026 : DualSense Edge sur la boutique PlayStation Belgique, SCUF Omega (PS5) sur la boutique SCUF Europe. Padz : prix de la 2 palettes, 169,99&nbsp;€ pour la 4 palettes. Les prix des autres marques peuvent changer.<br><sup>2</sup> La SCUF Omega n'a ni vibrations ni gâchettes adaptatives. Une padz garde les vibrations de la DualSense officielle.<br><sup>3</sup> Sony indique que la batterie de la DualSense Edge tient moins longtemps que celle de la DualSense classique. Une padz garde la batterie d'origine de la DualSense.<br><sup>4</sup> Garantie légale de conformité de 2 ans, valable pour tout achat neuf en Belgique et dans l'Union européenne. Chez padz, c'est nous qui la prenons en charge pour toute la manette, palettes comprises.<br><sup>5</sup> À nombre de palettes égal : DualSense Edge (2 palettes) comparée à la padz 2 palettes à 159,99&nbsp;€, SCUF Omega (4 palettes) comparée à la padz 4 palettes à 169,99&nbsp;€.</p>
-    </div>
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <header class="sec-head"><p class="hud">// FAQ</p><h2>Tes questions.</h2></header>
+    <details><summary>Est-ce que je perds la garantie ?</summary><p>Celle de Sony, oui : elle saute dès qu'on ouvre la manette. Mais on prend le relais : 2 ans de garantie sur toute la manette, pièces Sony, palettes et montage compris. Les chutes, la casse et les liquides ne sont pas couverts.</p></details>
+    <details><summary>C'est légal en tournoi ?</summary><p>Les palettes ne font que répéter des boutons qui existent déjà sur la manette, sans macro. Vérifie quand même le règlement de ton tournoi.</p></details>
+    <details><summary>Comment je règle les palettes ?</summary><p>Sur la manette, en quelques secondes, sans appli. Tu choisis quel bouton va sur quelle palette.</p></details>
+    <details><summary>Comment je règle les gâchettes ?</summary><p>Avec les butées du kit, en quelques secondes : course normale, course courte, ou clic sec comme une souris.</p></details>
+    <details><summary>Quand est-ce que je la reçois ?</summary><p>On la monte à la commande et on l'expédie sous 48 h ouvrées. Livraison offerte en Belgique, ou en point relais en France.</p></details>
+    <details><summary>Comment je paie ?</summary><p>Par Bancontact ou par virement bancaire, via Mollie, un service de paiement sécurisé.</p></details>
   </section>
 
-  <!-- LANCEMENT -->
-
-  <!-- HISTOIRE -->
-  <section class="story" id="histoire">
-    <div class="wrap story-inner">
-      <div class="story-visual" data-color="noir">
-        <svg data-photo="atelier" viewBox="0 0 640 420" aria-hidden="true"><use href="#pad-back-4"/></svg>
-      </div>
-      <div class="story-copy">
-        <h2>On ne l'a pas réinventée. On l'a finie.</h2>
-        <p>La DualSense est une super manette. Il lui manquait trois choses : des palettes, des gâchettes plus sèches et une meilleure prise en main.</p>
-        <p>Alors on les installe nous-mêmes, une par une, à la main, en Belgique. Chaque manette est testée avant de partir chez toi.</p>
-        <a class="btn btn-salmon" href="#produit">Voir les manettes</a>
-      </div>
-    </div>
+  <section class="final">
+    <h2>Tes majeurs sont<br>au chômage.<br><span class="lime">Donne-leur du boulot.</span></h2>
+    <a class="btn btn-lime" href="#loadout">Choisir ma Padz <span class="arrow">→</span></a>
   </section>
-
-  <!-- QUESTIONS -->
-  <section class="faq" id="questions">
-    <div class="wrap">
-      <h2 class="center">Tes questions.</h2>
-      <div class="faq-list">
-        <details class="acc">
-          <summary><span>Est-ce que je perds la garantie ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>Celle de Sony, oui : elle saute dès qu'on ouvre la manette. Mais on prend le relais : 2 ans de garantie sur toute la manette, pièces Sony, palettes et montage compris. Les chutes, la casse et les liquides ne sont pas couverts. <a href="legal-v2.html#garantie">Tout savoir sur la garantie</a>.</p>
-        </details>
-        <details class="acc">
-          <summary><span>Comment je règle les palettes ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>Sur la manette, en quelques secondes, sans appli. Tu choisis quel bouton va sur quelle palette.</p>
-        </details>
-        <details class="acc">
-          <summary><span>Comment je règle les gâchettes ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>Avec les butées du kit, en quelques secondes : course normale, course courte, ou clic sec comme une souris. Tu changes selon le jeu, quand tu veux.</p>
-        </details>
-        <details class="acc">
-          <summary><span>Quand est-ce que je la reçois ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>On la monte à la commande et on l'expédie sous 48 h ouvrées. La livraison est offerte, chez toi en Belgique ou en point relais en France.</p>
-        </details>
-        <details class="acc">
-          <summary><span>Comment je paie ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>Par Bancontact ou par virement bancaire. Le paiement passe par Mollie, un service de paiement sécurisé.</p>
-        </details>
-        <details class="acc">
-          <summary><span>Et si elle ne me plaît pas ?</span><svg class="ico-sm chev"><use href="#i-chevron"/></svg></summary>
-          <p>Tu as 14 jours pour nous la renvoyer. Le retour est à tes frais, et on te rembourse dès qu'on la reçoit.</p>
-        </details>
-      </div>
-
-      <div class="ask">
-        <h3>Pose ta question, on te répond.</h3>
-        <p class="ask-sub">Une question qui n'est pas dans la liste ? Écris-nous, on te répond par e-mail.</p>
-        <form class="ask-form" novalidate>
-          <label class="sr-only" for="ask-email">Ton e-mail</label>
-          <input id="ask-email" name="email" type="email" autocomplete="email" placeholder="Ton e-mail" required>
-          <label class="sr-only" for="ask-msg">Ta question</label>
-          <textarea id="ask-msg" name="question" rows="4" placeholder="Ta question" required></textarea>
-          <button class="btn btn-ink" type="submit">Envoyer ma question</button>
-          <p class="ask-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERIE -->
-  <section class="gallery">
-    <div class="wrap">
-      <h2 class="center">Montée à la main. Testée avant de partir.</h2>
-      <div class="gallery-grid" aria-hidden="true">
-        <div class="g-tile g-salmon" data-color="blanc"><svg data-photo="galerie-1" viewBox="0 0 640 420"><use href="#pad-back-4"/></svg></div>
-        <div class="g-tile g-ink" data-color="noir"><svg data-photo="galerie-2" class="tilt-l" viewBox="0 0 640 420"><use href="#pad-front"/></svg></div>
-        <div class="g-tile g-studio" data-color="noir"><svg data-photo="galerie-3" viewBox="196 172 120 120"><use href="#pad-front" width="640" height="420"/></svg></div>
-        <div class="g-tile g-studio" data-color="blanc"><svg data-photo="galerie-4" class="tilt-r" viewBox="0 0 640 420"><use href="#pad-front"/></svg></div>
-        <div class="g-tile g-salmon" data-color="noir"><svg data-photo="galerie-5" viewBox="0 0 400 400"><use href="#trigger"/></svg></div>
-        <div class="g-tile g-ink" data-color="blanc"><svg data-photo="galerie-6" class="tilt-r" viewBox="0 0 640 420"><use href="#pad-front"/></svg></div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="site-footer section-dark">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <a class="logo logo--light" href="#top" aria-label="Padz, accueil"><span class="logo-word" aria-hidden="true">PADZ</span></a>
-      <p>Des manettes PS5 qui jouent plus vite que toi. Montées à la main en Belgique.</p>
-    </div>
-    <nav class="footer-col" aria-label="Boutique">
-      <h3>Boutique</h3>
-      <a href="#produit" data-pick-model="4">La 4 palettes</a>
-      <a href="#produit" data-pick-model="2">La 2 palettes</a>
-      <a href="#setup">Blanc et noir ou full noir</a>
-    </nav>
-    <nav class="footer-col" aria-label="Infos">
-      <h3>Infos</h3>
-      <a href="#histoire">L'atelier</a>
-      <a href="#comparer">Comparatif</a>
-    </nav>
-    <nav class="footer-col" aria-label="Aide">
-      <h3>Aide</h3>
-      <a href="#questions">FAQ</a>
-      <a href="legal-v2.html#livraison">Livraison et retours</a>
-      <a href="legal-v2.html#garantie">Garantie</a>
-    </nav>
-  </div>
-  <div class="wrap footer-bottom">
-    <ul class="pay" aria-label="Moyens de paiement">
-      <li>Bancontact</li><li>Virement bancaire</li>
-    </ul>
-    <p class="legal">PlayStation, PS5 et DualSense sont des marques de Sony Interactive Entertainment Inc. Padz n'est ni affilié à Sony, ni approuvé par Sony.</p>
-    <p class="legal legal-links"><a href="legal-v2.html#mentions">Mentions légales</a> <a href="legal-v2.html#cgv">CGV</a> <a href="legal-v2.html#retractation">Rétractation</a> <a href="legal-v2.html#confidentialite">Confidentialité</a> <a href="legal-v2.html#cookies">Cookies</a></p>
-    <p class="legal">© 2026 Padz. Qui sommes-nous, adresse et contact : <a href="legal-v2.html#mentions">mentions légales</a>.</p>
-  </div>
+<footer class="foot">
+  <p class="logo">PADZ</p>
+  <p>Des manettes PS5 qui jouent plus vite que toi. Montées à la main en Belgique.</p>
+  <p class="legal-links"><a href="legal-v2.html#mentions">Mentions légales</a> <a href="legal-v2.html#cgv">CGV</a> <a href="legal-v2.html#retractation">Rétractation</a> <a href="legal-v2.html#confidentialite">Confidentialité</a></p>
+  <p class="small">PlayStation, PS5 et DualSense sont des marques de Sony Interactive Entertainment Inc. Padz n'est ni affilié à Sony, ni approuvé par Sony. © 2026 Padz.</p>
 </footer>
 
-<!-- PANIER -->
-<div class="cart-overlay" data-close-cart></div>
-<aside class="cart" id="cart" aria-label="Panier" aria-hidden="true">
-  <div class="cart-head">
-    <h2>Ton panier</h2>
-    <button class="icon-btn" type="button" data-close-cart aria-label="Fermer le panier"><svg><use href="#i-close"/></svg></button>
-  </div>
-  <div class="cart-body">
-    <p class="cart-empty">Panier vide. Ta prochaine manette t'attend juste à côté.</p>
-    <ul class="cart-items"></ul>
-  </div>
-  <div class="cart-foot">
-    <p class="cart-total"><span>Total</span><b data-bind="cart-total">0&nbsp;€</b></p>
-    <p class="cart-ship">Livraison offerte</p>
-    <button class="btn btn-salmon btn-block checkout" type="button">Passer au paiement</button>
-    <p class="cart-cgv">En validant, tu acceptes nos <a href="legal-v2.html#cgv" target="_blank" rel="noopener">conditions de vente</a>.</p>
-    <p class="cart-msg" role="status" aria-live="polite"></p>
-  </div>
-</aside>
+<div class="buybar" id="buybar"><span><b id="bb-name">4 palettes</b><small id="bb-price">169,99 €</small></span><a class="btn btn-lime btn-sm" href="#loadout">Je la veux</a></div>
 
-<script src="assets/js/app.js"></script>
-<!-- Manette 3D : scan d'une DualSense, allégé et compressé (ne pas modifier à la main) -->
-<!-- Manette 3D : modèle DualSense (CGTrader), haute qualité (texture 4K, relief fin), logos Sony/PlayStation retirés (ne pas modifier à la main) -->
 <template id="padz-glb" data-src="assets/3d/dualsense.glb"></template>
 <template id="padz-tex" data-src="assets/3d/texture.jpg"></template>
 <template id="padz-grain" data-src="assets/3d/grain.jpg"></template>
@@ -628,9 +227,7 @@
 <template id="padz-rise" data-src="assets/3d/coque-rise.glb"></template>
 <template id="padz-rgh" data-src="assets/3d/roughness.jpg"></template>
 <template id="padz-nrm" data-src="assets/3d/normal.jpg"></template>
+<script src="assets/js/v2.js"></script>
 <script src="assets/js/viewer3d.js"></script>
-<script src="assets/js/photos.js"></script>
-<script src="assets/js/ask.js"></script>
-<script src="assets/js/hero-video.js"></script>
 </body>
 </html>
