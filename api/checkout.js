@@ -33,6 +33,13 @@ export function validate(body) {
   return { order, errors };
 }
 
+function address(o) {
+  const parts = o.name.split(/\s+/);
+  const given = parts.length > 1 ? parts.slice(0, -1).join(' ') : o.name;
+  const family = parts.length > 1 ? parts[parts.length - 1] : o.name;
+  return { givenName: given, familyName: family, email: o.email, streetAndNumber: o.street, postalCode: o.postal, city: o.city, country: o.country };
+}
+
 export function buildPayment(order, origin) {
   const ref = 'PZ-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   return {
@@ -40,7 +47,8 @@ export function buildPayment(order, origin) {
     description: `Padz ${MODELS[order.model]} ${COLORS[order.color]} (${ref})`,
     method: METHODS[order.method],
     locale: 'fr_BE',
-    billingEmail: order.email,
+    billingAddress: address(order),
+    shippingAddress: address(order),
     redirectUrl: `${origin}/merci.html?ref=${encodeURIComponent(ref)}&m=${order.method}`,
     webhookUrl: `${origin}/api/webhook`,
     metadata: {
@@ -64,15 +72,24 @@ export default async function handler(req, res) {
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const origin = `${proto}://${req.headers['x-forwarded-host'] || req.headers.host}`;
   try {
-    const r = await fetch('https://api.mollie.com/v2/payments', {
+    const call = body => fetch('https://api.mollie.com/v2/payments', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildPayment(order, origin))
-    });
-    const p = await r.json();
+      body: JSON.stringify(body)
+    }).then(async r => ({ r, p: await r.json().catch(() => ({})) }));
+    const payment = buildPayment(order, origin);
+    let { r, p } = await call(payment);
+    // Si Mollie refuse les adresses (champ ou format), on réessaie avec le strict minimum.
+    if (r.status === 422 && /address/i.test(String(p?.field || p?.detail))) {
+      delete payment.billingAddress; delete payment.shippingAddress;
+      ({ r, p } = await call(payment));
+    }
     if (!r.ok || !p._links?.checkout?.href) {
-      console.error('Mollie', r.status, p?.detail || p?.title);
-      return res.status(502).json({ error: 'mollie', message: 'Le paiement n’a pas pu démarrer. Réessaie dans un instant.' });
+      console.error('Mollie', r.status, p?.field, p?.detail || p?.title);
+      const hint = r.status === 401 ? 'Clé Mollie refusée : vérifie MOLLIE_API_KEY dans Vercel.'
+        : p?.detail ? 'Mollie : ' + String(p.detail).slice(0, 200)
+        : 'Le paiement n’a pas pu démarrer. Réessaie dans un instant.';
+      return res.status(502).json({ error: 'mollie', status: r.status, message: hint });
     }
     return res.status(200).json({ checkoutUrl: p._links.checkout.href });
   } catch (e) {

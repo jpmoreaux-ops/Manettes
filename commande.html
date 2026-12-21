@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commander ta Padz | Padz</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/v2.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/">PADZ</a>
+  <p class="co-steps" aria-label="Étapes"><span class="on">1 · Ta commande</span><span>2 · Paiement Mollie</span><span>3 · C'est parti</span></p>
+  <a class="btn btn-ghost btn-sm" href="/#loadout">← Retour</a>
+</header>
+
+<main class="co-page">
+  <section class="co-left" aria-label="Récapitulatif">
+    <p class="hud">// TON LOADOUT</p>
+    <h1>Ta Padz,<br><span class="lime">presque chez toi.</span></h1>
+    <div class="co-photo"><img id="co-img" src="assets/photos/dos-4-blanc.jpg" alt="Dos de la manette Padz choisie"></div>
+    <fieldset class="co-choice">
+      <legend>Palettes</legend>
+      <div class="seg">
+        <label><input type="radio" name="model" value="4" checked><span>4 palettes<small>169,99 €</small></span></label>
+        <label><input type="radio" name="model" value="2"><span>2 palettes<small>159,99 €</small></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="co-choice">
+      <legend>Coloris</legend>
+      <div class="seg">
+        <label><input type="radio" name="color" value="blanc" checked><span>Blanc et noir</span></label>
+        <label><input type="radio" name="color" value="noir"><span>Full noir</span></label>
+      </div>
+    </fieldset>
+    <ul class="included">
+      <li>Gâchettes réglables : normale, courte ou clic souris</li>
+      <li>Grips caoutchoutés</li>
+      <li>DualSense officielle neuve + câble USB-C</li>
+      <li>Garantie 2 ans sur toute la manette</li>
+    </ul>
+    <div class="co-lines">
+      <p><span id="co-item">Padz 4 palettes, blanc et noir</span><b id="co-sub">169,99 €</b></p>
+      <p><span>Livraison</span><b class="lime">Offerte</b></p>
+      <p class="tot"><span>Total TVA comprise</span><b id="co-price">169,99 €</b></p>
+    </div>
+  </section>
+
+  <section class="co-right" aria-label="Livraison et paiement">
+    <form class="co-form" id="co-form" novalidate>
+      <fieldset class="co-grid">
+        <legend>Livraison</legend>
+        <label class="full">Nom et prénom<input id="co-name" name="name" autocomplete="name" required></label>
+        <label>E-mail<input id="co-email" name="email" type="email" autocomplete="email" required></label>
+        <label>Téléphone <small>(facultatif)</small><input id="co-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full">Rue et numéro<input id="co-street" name="street" autocomplete="street-address" required></label>
+        <label>Code postal<input id="co-postal" name="postal" autocomplete="postal-code" inputmode="numeric" required></label>
+        <label>Ville<input id="co-city" name="city" autocomplete="address-level2" required></label>
+        <label class="full">Pays<select id="co-country" name="country" autocomplete="country"><option value="BE">Belgique (livraison à domicile)</option><option value="FR">France (en point relais près de chez toi)</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Paiement sécurisé via Mollie</legend>
+        <div class="pay">
+          <label><input type="radio" name="method" value="bancontact" checked><span><b>Bancontact</b><small>Carte ou appli, confirmé tout de suite</small></span></label>
+          <label><input type="radio" name="method" value="virement"><span><b>Virement bancaire</b><small>Montage lancé à la réception du paiement</small></span></label>
+        </div>
+      </fieldset>
+      <label class="terms"><input type="checkbox" id="co-terms"><span>J'accepte les <a href="legal-v2.html#cgv" target="_blank" rel="noopener">conditions de vente</a> et j'ai lu mon <a href="legal-v2.html#retractation" target="_blank" rel="noopener">droit de rétractation</a>.</span></label>
+      <button class="btn btn-lime btn-block" type="submit" id="co-pay">Payer <span id="co-pay-amt">169,99 €</span> <span class="arrow">→</span></button>
+      <p class="co-msg" id="co-msg" role="status" aria-live="polite"></p>
+      <p class="co-safe">Tu es redirigé vers la page sécurisée de Mollie. Padz ne voit jamais tes données bancaires.</p>
+      <ul class="co-trust">
+        <li><b>Expédiée sous 48 h</b>montée et testée à la main</li>
+        <li><b>14 jours</b>pour changer d'avis</li>
+        <li><b>2 ans</b>de garantie Padz</li>
+      </ul>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="legal-links"><a href="legal-v2.html#mentions">Mentions légales</a> <a href="legal-v2.html#cgv">CGV</a> <a href="legal-v2.html#retractation">Rétractation</a> <a href="legal-v2.html#confidentialite">Confidentialité</a></p>
+  <p class="small">Padz est un nom commercial de MOREAUX JP IT SRL · Avenue du Val d'Or 1A, 5100 Wépion · BCE/TVA BE 0788.834.682</p>
+</footer>
+<script src="assets/js/commande.js"></script>
+</body>
+</html>

@@ -22,43 +22,10 @@
     document.dispatchEvent(new CustomEvent('padz:config', { detail: s }));
   }
   form.addEventListener('change', sync);
-  var dlg = $('#checkout'), coForm = $('#co-form'), coMsg = $('#co-msg');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var s = state();
-    $('#co-item').textContent = 'Padz ' + NAMES[s.model] + ', ' + (s.color === 'noir' ? 'full noir' : 'blanc et noir');
-    $('#co-price').textContent = eur(PRICES[s.model]);
-    $('#co-pay-amt').textContent = eur(PRICES[s.model]);
-    coMsg.textContent = '';
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    setTimeout(function () { $('#co-name').focus(); }, 50);
-  });
-  $('#co-close').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
-  var LABELS = { name: 'ton nom', email: 'ton e-mail', street: 'ta rue', postal: 'ton code postal', city: 'ta ville', country: 'ton pays', terms: 'l\u2019acceptation des conditions' };
-  coForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var s = state(), v = function (id) { return $('#co-' + id).value.trim(); };
-    var payload = {
-      model: s.model, color: s.color, method: $('input[name="method"]:checked', coForm).value, terms: $('#co-terms').checked,
-      customer: { name: v('name'), email: v('email'), phone: v('phone'), street: v('street'), postal: v('postal'), city: v('city'), country: $('#co-country').value }
-    };
-    coForm.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-    var btn = $('#co-pay'); btn.disabled = true; coMsg.classList.remove('err'); coMsg.textContent = 'On prépare ton paiement…';
-    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (x) {
-        if (x.ok && x.d.checkoutUrl) { coMsg.textContent = 'Redirection vers Mollie…'; location.href = x.d.checkoutUrl; return; }
-        btn.disabled = false; coMsg.classList.add('err');
-        if (x.d.error === 'invalid') {
-          x.d.fields.forEach(function (f) { var el = $(f === 'terms' ? '#co-terms' : '#co-' + f); if (el) el.setAttribute('aria-invalid', 'true'); });
-          coMsg.textContent = 'Vérifie ' + x.d.fields.map(function (f) { return LABELS[f] || f; }).join(', ') + '.';
-          var first = coForm.querySelector('[aria-invalid="true"]'); if (first) first.focus();
-          return;
-        }
-        coMsg.textContent = x.d.message || 'Le paiement n\u2019a pas pu démarrer. Réessaie dans un instant.';
-      })
-      .catch(function () { btn.disabled = false; coMsg.classList.add('err'); coMsg.textContent = 'Pas de connexion. Réessaie dans un instant.'; });
+    location.href = 'commande.html?model=' + s.model + '&color=' + s.color;
   });
   sync();
 
