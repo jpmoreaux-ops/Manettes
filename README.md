@@ -43,6 +43,6 @@ Les commandes (coordonnées dans les métadonnées) se lisent dans le tableau de
 
 ## Reste à brancher
 
-- `legal-v2.html` (mentions légales, CGV, rétractation…) : lié partout, absent du repo → 404.
+- `legal-v2.html` : à faire relire (CGV FR+BE, sécurité produit GPSR, adresse e-mail dédiée Padz ?).
 - E-mails de confirmation (client + atelier) quand un paiement passe à « payé » (voir `api/webhook.js`).
 - Vérifier la licence CGTrader du modèle DualSense : le .glb est téléchargeable par tous une fois en ligne.
